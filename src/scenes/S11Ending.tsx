@@ -6,19 +6,17 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 
-// S11 结尾 5s = 150f
+// S11 结尾 5s (竖屏)
 export const S11Ending: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const duration = SCENE_DURATIONS.S11;
 
-  // 渐变背景呼吸效果
   const bgPulse = interpolate(frame, [0, duration], [0, 1]);
 
-  // 三连图标
   const icons = [
     { emoji: "👍", label: "点赞", delay: 20 },
     { emoji: "⭐", label: "收藏", delay: 30 },
@@ -37,15 +35,15 @@ export const S11Ending: React.FC = () => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 40,
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
-        {/* 主文案 */}
         <FadeIn delay={10} direction="up">
           <div
             style={{
               fontFamily: FONT.sans,
-              fontSize: 44,
+              fontSize: FONT_SIZE.subtitle,
               fontWeight: 700,
               color: COLORS.text,
               textAlign: "center",
@@ -59,7 +57,7 @@ export const S11Ending: React.FC = () => {
         <div
           style={{
             display: "flex",
-            gap: 40,
+            gap: SPACING.xl,
             justifyContent: "center",
           }}
         >
@@ -77,21 +75,21 @@ export const S11Ending: React.FC = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: 12,
+                  gap: SPACING.sm,
                   transform: `scale(${iconScale})`,
                 }}
               >
                 <div
                   style={{
-                    width: 80,
-                    height: 80,
+                    width: 120,
+                    height: 120,
                     borderRadius: "50%",
                     backgroundColor: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.15)",
+                    border: "2px solid rgba(255,255,255,0.15)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 36,
+                    fontSize: 52,
                   }}
                 >
                   {icon.emoji}
@@ -99,7 +97,7 @@ export const S11Ending: React.FC = () => {
                 <span
                   style={{
                     fontFamily: FONT.sans,
-                    fontSize: 20,
+                    fontSize: FONT_SIZE.caption,
                     color: COLORS.textMuted,
                   }}
                 >
@@ -110,12 +108,11 @@ export const S11Ending: React.FC = () => {
           })}
         </div>
 
-        {/* 底部提示 */}
         <FadeIn delay={60} direction="up">
           <div
             style={{
               fontFamily: FONT.sans,
-              fontSize: 22,
+              fontSize: FONT_SIZE.caption,
               color: COLORS.textMuted,
               textAlign: "center",
             }}

@@ -1,6 +1,6 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONT } from "../constants";
+import { COLORS, FONT, FONT_SIZE, SPACING } from "../constants";
 
 export const IconCard: React.FC<{
   readonly emoji: string;
@@ -23,19 +23,20 @@ export const IconCard: React.FC<{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 12,
-        padding: "20px 28px",
-        borderRadius: 16,
-        backgroundColor: "rgba(255,255,255,0.05)",
-        border: `1px solid rgba(255,255,255,0.1)`,
+        gap: SPACING.xs,
+        padding: `${SPACING.sm}px ${SPACING.md}px`,
+        borderRadius: 20,
+        backgroundColor: "rgba(255,255,255,0.06)",
+        border: "2px solid rgba(255,255,255,0.12)",
         transform: `scale(${scale})`,
+        minWidth: 140,
       }}
     >
-      <span style={{ fontSize: 40 }}>{emoji}</span>
+      <span style={{ fontSize: 48 }}>{emoji}</span>
       <span
         style={{
           fontFamily: FONT.sans,
-          fontSize: 20,
+          fontSize: FONT_SIZE.caption,
           color: COLORS.textMuted,
         }}
       >

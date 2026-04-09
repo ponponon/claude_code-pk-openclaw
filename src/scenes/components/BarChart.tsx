@@ -5,7 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT } from "../constants";
+import { COLORS, FONT, FONT_SIZE } from "../constants";
 
 export const BarChart: React.FC<{
   readonly data: ReadonlyArray<{
@@ -16,7 +16,7 @@ export const BarChart: React.FC<{
   readonly maxValue: number;
   readonly delay?: number;
   readonly height?: number;
-}> = ({ data, maxValue, delay = 10, height = 280 }) => {
+}> = ({ data, maxValue, delay = 10, height = 320 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -26,13 +26,13 @@ export const BarChart: React.FC<{
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
-        gap: 60,
+        gap: 80,
         height,
       }}
     >
       {data.map((item, i) => {
         const barProgress = spring({
-          frame: frame - delay - i * 10,
+          frame: frame - delay - i * 12,
           fps,
           config: { damping: 100, mass: 0.5 },
         });
@@ -46,24 +46,24 @@ export const BarChart: React.FC<{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 12,
+              gap: 16,
             }}
           >
             <div
               style={{
-                width: 100,
+                width: 120,
                 height: barHeight,
                 backgroundColor: item.color,
-                borderRadius: "8px 8px 0 0",
-                transition: "height 0.3s",
+                borderRadius: "12px 12px 0 0",
               }}
             />
             <div
               style={{
                 fontFamily: FONT.sans,
-                fontSize: 24,
+                fontSize: FONT_SIZE.caption,
                 color: COLORS.textMuted,
                 textAlign: "center",
+                lineHeight: 1.3,
               }}
             >
               {item.label}

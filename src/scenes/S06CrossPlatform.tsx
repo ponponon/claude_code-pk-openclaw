@@ -4,12 +4,11 @@ import {
   interpolate,
   useCurrentFrame,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
-import { IconCard } from "./components/IconCard";
 import { SectionTitle } from "./components/SplitScreen";
 
-// S06 跨平台个人助理 12s = 360f
+// S06 跨平台个人助理 12s (竖屏 - 上下布局)
 export const S06CrossPlatform: React.FC = () => {
   const frame = useCurrentFrame();
   const duration = SCENE_DURATIONS.S06;
@@ -21,12 +20,6 @@ export const S06CrossPlatform: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // 箭头动画进度
-  const arrowProgress = interpolate(frame, [60, 120], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   const features = [
     { emoji: "📧", label: "邮件管理" },
     { emoji: "📅", label: "日历调度" },
@@ -35,151 +28,130 @@ export const S06CrossPlatform: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bg,
-        opacity: fadeOut,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg, opacity: fadeOut }}>
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: 80,
-          gap: 40,
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
         <FadeIn delay={5}>
           <SectionTitle>跨平台个人助理</SectionTitle>
         </FadeIn>
 
-        {/* 左侧聊天 → 右侧执行 */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 40,
-            width: "100%",
-          }}
-        >
-          {/* 聊天窗口 */}
-          <FadeIn delay={15} direction="right">
+        {/* 聊天窗口（全宽） */}
+        <FadeIn delay={15} direction="up">
+          <div
+            style={{
+              width: 920,
+              backgroundColor: "#1e1e2e",
+              borderRadius: 20,
+              border: "2px solid #313244",
+              overflow: "hidden",
+            }}
+          >
             <div
               style={{
-                width: 420,
-                backgroundColor: "#1e1e2e",
-                borderRadius: 16,
-                border: "1px solid #313244",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  padding: "12px 16px",
-                  backgroundColor: "#181825",
-                  fontFamily: FONT.sans,
-                  fontSize: 16,
-                  color: COLORS.textMuted,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                ✈️ Telegram
-              </div>
-              <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-                {[
-                  { text: "帮我整理今天的邮件", isUser: true, showAt: 20 },
-                  { text: "📧 已整理 12 封邮件", isUser: false, showAt: 50 },
-                  { text: "3 点有冲突，调整日历", isUser: true, showAt: 80 },
-                  { text: "📅 已调整并通知参会者", isUser: false, showAt: 110 },
-                ].map((msg, i) => {
-                  const msgVisible = frame >= msg.showAt;
-                  return (
-                    <div
-                      key={i}
-                      style={{
-                        display: "flex",
-                        justifyContent: msg.isUser ? "flex-end" : "flex-start",
-                        opacity: msgVisible ? 1 : 0,
-                        transition: "opacity 0.3s",
-                      }}
-                    >
-                      <div
-                        style={{
-                          padding: "10px 16px",
-                          borderRadius: 16,
-                          backgroundColor: msg.isUser
-                            ? "rgba(59,130,246,0.3)"
-                            : "rgba(255,255,255,0.08)",
-                          fontFamily: FONT.sans,
-                          fontSize: 18,
-                          color: msg.isUser ? COLORS.text : "#a6e3a1",
-                          maxWidth: 280,
-                        }}
-                      >
-                        {msg.text}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* 箭头 */}
-          <FadeIn delay={60}>
-            <div
-              style={{
-                fontSize: 40,
-                color: COLORS.primary,
-                transform: `translateX(${arrowProgress * 20}px)`,
-              }}
-            >
-              →
-            </div>
-          </FadeIn>
-
-          {/* 执行面板 */}
-          <FadeIn delay={70} direction="left">
-            <div
-              style={{
-                width: 340,
-                backgroundColor: "#1e1e2e",
-                borderRadius: 16,
-                border: "1px solid #313244",
-                padding: 24,
+                padding: `${SPACING.sm}px ${SPACING.md}px`,
+                backgroundColor: "#181825",
+                fontFamily: FONT.sans,
+                fontSize: FONT_SIZE.caption,
+                color: COLORS.textMuted,
                 display: "flex",
-                flexDirection: "column",
-                gap: 16,
+                alignItems: "center",
+                gap: 10,
               }}
             >
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 20,
-                  color: COLORS.textMuted,
-                  textAlign: "center",
-                  marginBottom: 8,
-                }}
-              >
-                🦞 OpenClaw 执行
-              </div>
-              {features.map((f, i) => (
-                <IconCard
-                  key={f.label}
-                  emoji={f.emoji}
-                  label={f.label}
-                  delay={90 + i * 20}
-                  color={COLORS.primary}
-                />
+              ✈️ Telegram
+            </div>
+            <div style={{ padding: SPACING.md, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                { text: "帮我整理今天的邮件", isUser: true, showAt: 20 },
+                { text: "📧 已整理 12 封邮件", isUser: false, showAt: 50 },
+                { text: "3 点有冲突，调整日历", isUser: true, showAt: 80 },
+                { text: "📅 已调整并通知参会者", isUser: false, showAt: 110 },
+              ].map((msg, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: "flex",
+                    justifyContent: msg.isUser ? "flex-end" : "flex-start",
+                    opacity: frame >= msg.showAt ? 1 : 0,
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: `${SPACING.sm}px ${SPACING.md}px`,
+                      borderRadius: 20,
+                      backgroundColor: msg.isUser
+                        ? "rgba(59,130,246,0.3)"
+                        : "rgba(255,255,255,0.08)",
+                      fontFamily: FONT.sans,
+                      fontSize: FONT_SIZE.label,
+                      color: msg.isUser ? COLORS.text : "#a6e3a1",
+                      maxWidth: 600,
+                    }}
+                  >
+                    {msg.text}
+                  </div>
+                </div>
               ))}
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
+
+        {/* 箭头 */}
+        <FadeIn delay={60}>
+          <div style={{ fontSize: 48, color: COLORS.primary }}>⬇</div>
+        </FadeIn>
+
+        {/* 功能图标网格 */}
+        <FadeIn delay={70} direction="up">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: SPACING.sm,
+              width: "100%",
+              padding: `0 ${SPACING.lg}px`,
+            }}
+          >
+            {features.map((f, i) => {
+              const visible = frame >= 90 + i * 15;
+              return (
+                <div
+                  key={f.label}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: SPACING.sm,
+                    padding: `${SPACING.md}px ${SPACING.lg}px`,
+                    borderRadius: 20,
+                    backgroundColor: "rgba(79, 140, 255, 0.08)",
+                    border: "2px solid rgba(79, 140, 255, 0.2)",
+                    opacity: visible ? 1 : 0,
+                    justifyContent: "center",
+                  }}
+                >
+                  <span style={{ fontSize: 44 }}>{f.emoji}</span>
+                  <span
+                    style={{
+                      fontFamily: FONT.sans,
+                      fontSize: FONT_SIZE.label,
+                      color: COLORS.text,
+                    }}
+                  >
+                    {f.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </FadeIn>
       </AbsoluteFill>
     </AbsoluteFill>
   );

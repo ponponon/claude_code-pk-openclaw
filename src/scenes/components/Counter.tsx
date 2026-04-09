@@ -5,7 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT } from "../constants";
+import { COLORS, FONT, FONT_SIZE } from "../constants";
 
 export const Counter: React.FC<{
   readonly from?: number;
@@ -14,7 +14,7 @@ export const Counter: React.FC<{
   readonly suffix?: string;
   readonly fontSize?: number;
   readonly color?: string;
-}> = ({ from = 0, to, delay = 0, suffix = "", fontSize = 72, color = COLORS.primary }) => {
+}> = ({ from = 0, to, delay = 0, suffix = "", fontSize = FONT_SIZE.counter, color = COLORS.primary }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -33,6 +33,7 @@ export const Counter: React.FC<{
         fontSize,
         fontWeight: 700,
         color,
+        lineHeight: 1,
       }}
     >
       {value.toLocaleString()}

@@ -6,10 +6,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 
-// S10 总结：选择合适的工具 12s = 360f
+// S10 总结：选择合适的工具 12s (竖屏)
 export const S10Summary: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -22,7 +22,6 @@ export const S10Summary: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // 底部 "搭配使用" 标签弹入
   const comboEntry = spring({
     frame: frame - 200,
     fps,
@@ -30,27 +29,22 @@ export const S10Summary: React.FC = () => {
   });
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bg,
-        opacity: fadeOut,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg, opacity: fadeOut }}>
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: 80,
-          gap: 40,
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
         <FadeIn delay={5}>
           <div
             style={{
               fontFamily: FONT.sans,
-              fontSize: 48,
+              fontSize: FONT_SIZE.title,
               fontWeight: 700,
               color: COLORS.text,
               textAlign: "center",
@@ -60,175 +54,95 @@ export const S10Summary: React.FC = () => {
           </div>
         </FadeIn>
 
-        {/* 左右对比卡片 */}
-        <div
-          style={{
-            display: "flex",
-            gap: 40,
-            justifyContent: "center",
-            alignItems: "stretch",
-          }}
-        >
-          {/* Claude Code 卡片 */}
-          <FadeIn delay={20} direction="right">
+        {/* 两张对比卡片（上下排列） */}
+        <FadeIn delay={20} direction="up">
+          <div
+            style={{
+              width: 880,
+              padding: SPACING.lg,
+              borderRadius: 24,
+              backgroundColor: "rgba(217, 119, 6, 0.08)",
+              border: "3px solid rgba(217, 119, 6, 0.25)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: SPACING.sm,
+            }}
+          >
+            <span style={{ fontSize: 72 }}>⌨️</span>
+            <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.body, fontWeight: 700, color: COLORS.claudeCode }}>
+              Claude Code
+            </div>
+            <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.textMuted }}>编程专家</div>
             <div
               style={{
-                width: 380,
-                padding: 32,
-                borderRadius: 20,
-                backgroundColor: "rgba(217, 119, 6, 0.08)",
-                border: "2px solid rgba(217, 119, 6, 0.25)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 16,
+                fontFamily: FONT.sans,
+                fontSize: FONT_SIZE.label,
+                color: COLORS.green,
+                padding: `${SPACING.xs}px ${SPACING.lg}px`,
+                borderRadius: 14,
+                backgroundColor: "rgba(34, 197, 94, 0.1)",
+                border: "2px solid rgba(34, 197, 94, 0.2)",
               }}
             >
-              <span style={{ fontSize: 56 }}>⌨️</span>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: COLORS.claudeCode,
-                }}
-              >
-                Claude Code
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 20,
-                  color: COLORS.textMuted,
-                  textAlign: "center",
-                }}
-              >
-                编程专家
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 22,
-                  color: COLORS.green,
-                  padding: "8px 20px",
-                  borderRadius: 10,
-                  backgroundColor: "rgba(34, 197, 94, 0.1)",
-                  border: "1px solid rgba(34, 197, 94, 0.2)",
-                }}
-              >
-                写代码 →
-              </div>
+              写代码 →
             </div>
-          </FadeIn>
+          </div>
+        </FadeIn>
 
-          {/* OpenClaw 卡片 */}
-          <FadeIn delay={30} direction="left">
+        <FadeIn delay={30} direction="up">
+          <div
+            style={{
+              width: 880,
+              padding: SPACING.lg,
+              borderRadius: 24,
+              backgroundColor: "rgba(59, 130, 246, 0.08)",
+              border: "3px solid rgba(59, 130, 246, 0.25)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: SPACING.sm,
+            }}
+          >
+            <span style={{ fontSize: 72 }}>🦞</span>
+            <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.body, fontWeight: 700, color: COLORS.openClaw }}>
+              OpenClaw
+            </div>
+            <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.textMuted }}>全能助手</div>
             <div
               style={{
-                width: 380,
-                padding: 32,
-                borderRadius: 20,
-                backgroundColor: "rgba(59, 130, 246, 0.08)",
-                border: "2px solid rgba(59, 130, 246, 0.25)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 16,
+                fontFamily: FONT.sans,
+                fontSize: FONT_SIZE.label,
+                color: COLORS.primary,
+                padding: `${SPACING.xs}px ${SPACING.lg}px`,
+                borderRadius: 14,
+                backgroundColor: "rgba(79, 140, 255, 0.1)",
+                border: "2px solid rgba(79, 140, 255, 0.2)",
               }}
             >
-              <span style={{ fontSize: 56 }}>🦞</span>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: COLORS.openClaw,
-                }}
-              >
-                OpenClaw
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 20,
-                  color: COLORS.textMuted,
-                  textAlign: "center",
-                }}
-              >
-                全能助手
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 22,
-                  color: COLORS.primary,
-                  padding: "8px 20px",
-                  borderRadius: 10,
-                  backgroundColor: "rgba(79, 140, 255, 0.1)",
-                  border: "1px solid rgba(79, 140, 255, 0.2)",
-                }}
-              >
-                ← 自动化日常
-              </div>
+              ← 自动化日常
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
 
         {/* 搭配使用 */}
         <FadeIn delay={60} direction="up">
           <div
             style={{
               transform: `scale(${comboEntry})`,
-              padding: "16px 40px",
-              borderRadius: 16,
+              padding: `${SPACING.md}px ${SPACING.xl}px`,
+              borderRadius: 20,
               background: "linear-gradient(135deg, rgba(217, 119, 6, 0.2), rgba(59, 130, 246, 0.2))",
-              border: "1px solid rgba(255,255,255,0.2)",
+              border: "2px solid rgba(255,255,255,0.2)",
               display: "flex",
               alignItems: "center",
-              gap: 12,
+              gap: SPACING.sm,
             }}
           >
-            <span style={{ fontSize: 28 }}>🤝</span>
-            <span
-              style={{
-                fontFamily: FONT.sans,
-                fontSize: 28,
-                fontWeight: 700,
-                color: COLORS.text,
-              }}
-            >
+            <span style={{ fontSize: 40 }}>🤝</span>
+            <span style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.body, fontWeight: 700, color: COLORS.text }}>
               最佳方案 → 两者并用
             </span>
-          </div>
-        </FadeIn>
-
-        {/* 详细条目 */}
-        <FadeIn delay={120} direction="up">
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 12,
-              alignItems: "center",
-            }}
-          >
-            {[
-              { text: "写代码 → Claude Code", color: COLORS.claudeCode },
-              { text: "自动化日常 → OpenClaw", color: COLORS.openClaw },
-              { text: "最佳方案 → 两者并用", color: COLORS.green },
-            ].map((item, i) => (
-              <div
-                key={i}
-                style={{
-                  fontFamily: FONT.sans,
-                  fontSize: 24,
-                  color: item.color,
-                  padding: "6px 16px",
-                }}
-              >
-                {item.text}
-              </div>
-            ))}
           </div>
         </FadeIn>
       </AbsoluteFill>

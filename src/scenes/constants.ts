@@ -1,6 +1,10 @@
 // 全局常量
 export const FPS = 30;
 
+// 视频尺寸（竖屏）
+export const VIDEO_WIDTH = 1080;
+export const VIDEO_HEIGHT = 1920;
+
 // 颜色
 export const COLORS = {
   bg: "#0f0f1a",
@@ -21,6 +25,28 @@ export const COLORS = {
 export const FONT = {
   sans: "'Noto Sans SC', 'SF Pro Text', 'Helvetica Neue', sans-serif",
   mono: "'Source Code Pro', 'SF Mono', monospace",
+} as const;
+
+// 竖屏字号（适配手机，偏大）
+export const FONT_SIZE = {
+  hero: 64,        // 开场大标题
+  title: 52,       // 场景标题
+  subtitle: 40,    // 副标题
+  body: 36,        // 正文
+  label: 32,       // 标签文字
+  caption: 28,     // 说明文字
+  mono: 28,        // 终端代码
+  counter: 88,     // 计数器大数字
+} as const;
+
+// 竖屏间距
+export const SPACING = {
+  xs: 12,
+  sm: 20,
+  md: 32,
+  lg: 48,
+  xl: 64,
+  section: 56,     // 场景内区块间距
 } as const;
 
 // 场景时长（帧数）

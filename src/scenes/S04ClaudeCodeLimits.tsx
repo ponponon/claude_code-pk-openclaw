@@ -6,12 +6,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 import { TagList } from "./components/TagList";
 import { SectionTitle } from "./components/SplitScreen";
 
-// S04 Claude Code 局限性 8s = 240f
+// S04 Claude Code 局限性 8s (竖屏)
 export const S04ClaudeCodeLimits: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -24,7 +24,6 @@ export const S04ClaudeCodeLimits: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // 沙盒图标呼吸
   const sandboxPulse = spring({
     frame: frame - 10,
     fps,
@@ -39,40 +38,35 @@ export const S04ClaudeCodeLimits: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bg,
-        opacity: fadeOut,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg, opacity: fadeOut }}>
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: 80,
-          gap: 40,
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
         <FadeIn delay={5}>
           <SectionTitle style={{ color: COLORS.red }}>Claude Code 做不到</SectionTitle>
         </FadeIn>
 
-        {/* 沙盒图标 */}
+        {/* 沙盒图标（大） */}
         <FadeIn delay={10}>
           <div
             style={{
               transform: `scale(${interpolate(sandboxPulse, [0, 1], [0.8, 1])})`,
-              width: 140,
-              height: 140,
-              borderRadius: 24,
+              width: 180,
+              height: 180,
+              borderRadius: 32,
               backgroundColor: "rgba(239, 68, 68, 0.1)",
-              border: "2px solid rgba(239, 68, 68, 0.3)",
+              border: "3px solid rgba(239, 68, 68, 0.3)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 64,
+              fontSize: 90,
             }}
           >
             🏖️
@@ -83,7 +77,7 @@ export const S04ClaudeCodeLimits: React.FC = () => {
           <div
             style={{
               fontFamily: FONT.sans,
-              fontSize: 24,
+              fontSize: FONT_SIZE.caption,
               color: COLORS.textMuted,
               textAlign: "center",
             }}
@@ -101,7 +95,7 @@ export const S04ClaudeCodeLimits: React.FC = () => {
           <div
             style={{
               fontFamily: FONT.sans,
-              fontSize: 28,
+              fontSize: FONT_SIZE.body,
               color: COLORS.textMuted,
               textAlign: "center",
               fontStyle: "italic",

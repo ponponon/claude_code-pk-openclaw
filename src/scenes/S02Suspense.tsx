@@ -6,10 +6,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 
-// S02 悬念引入 6s = 180f
+// S02 悬念引入 6s (竖屏)
 export const S02Suspense: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -22,87 +22,73 @@ export const S02Suspense: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // 禁止符号弹出
   const banScale = spring({
-    frame: frame - 60,
+    frame: frame - 70,
     fps,
     config: { damping: 12, mass: 0.5 },
   });
 
-  // 终端打字效果
   const terminalLines = [
     "$ claude-code --help",
     "> 读写代码... ✅",
     "> 运行命令... ✅",
     "> 控制操作系统... ❌",
   ];
-  const charsPerFrame = 1.5;
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bg,
-        opacity: fadeOut,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg, opacity: fadeOut }}>
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: 80,
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
         {/* 终端窗口 */}
         <FadeIn delay={5}>
           <div
             style={{
-              width: 700,
+              width: 880,
               backgroundColor: "#1e1e2e",
-              borderRadius: 16,
-              border: "1px solid #313244",
+              borderRadius: 20,
+              border: "2px solid #313244",
               overflow: "hidden",
               position: "relative",
             }}
           >
-            {/* 终端标题栏 */}
             <div
               style={{
-                padding: "12px 16px",
+                padding: `${SPACING.sm}px ${SPACING.md}px`,
                 backgroundColor: "#181825",
                 display: "flex",
-                gap: 8,
+                gap: 10,
                 alignItems: "center",
               }}
             >
-              <div style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#f38ba8" }} />
-              <div style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#f9e2af" }} />
-              <div style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#a6e3a1" }} />
-              <span style={{ fontFamily: FONT.mono, fontSize: 14, color: COLORS.textMuted, marginLeft: 12 }}>Terminal</span>
+              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#f38ba8" }} />
+              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#f9e2af" }} />
+              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#a6e3a1" }} />
+              <span style={{ fontFamily: FONT.mono, fontSize: FONT_SIZE.caption, color: COLORS.textMuted, marginLeft: 16 }}>Terminal</span>
             </div>
-
-            {/* 终端内容 */}
-            <div style={{ padding: 20, fontFamily: FONT.mono, fontSize: 20, color: "#cdd6f4" }}>
+            <div style={{ padding: SPACING.md, fontFamily: FONT.mono, fontSize: FONT_SIZE.mono, color: "#cdd6f4" }}>
               {terminalLines.map((line, i) => {
                 const startFrame = 15 + i * 25;
-                const charsToShow = Math.max(0, Math.floor((frame - startFrame) * charsPerFrame));
+                const charsToShow = Math.max(0, Math.floor((frame - startFrame) * 1.5));
                 if (charsToShow <= 0) return null;
-                const displayText = line.slice(0, charsToShow);
                 const isError = line.includes("❌");
-
                 return (
                   <div
                     key={i}
                     style={{
-                      marginBottom: 8,
+                      marginBottom: 10,
                       color: isError ? COLORS.red : "#a6e3a1",
                     }}
                   >
-                    {displayText}
-                    {charsToShow < line.length && (
-                      <span style={{ animation: "blink 0.5s infinite" }}>▎</span>
-                    )}
+                    {line.slice(0, charsToShow)}
+                    {charsToShow < line.length && <span>▎</span>}
                   </div>
                 );
               })}
@@ -113,38 +99,28 @@ export const S02Suspense: React.FC = () => {
               <div
                 style={{
                   position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
+                  top: 0, left: 0, right: 0, bottom: 0,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   backgroundColor: "rgba(0,0,0,0.5)",
                 }}
               >
-                <div
-                  style={{
-                    transform: `scale(${banScale})`,
-                    fontSize: 120,
-                  }}
-                >
-                  🚫
-                </div>
+                <div style={{ transform: `scale(${banScale})`, fontSize: 140 }}>🚫</div>
               </div>
             )}
           </div>
         </FadeIn>
 
-        {/* 问题文字 */}
+        {/* 问题 */}
         <FadeIn delay={50} direction="up">
           <div
             style={{
-              marginTop: 40,
               fontFamily: FONT.sans,
-              fontSize: 36,
+              fontSize: FONT_SIZE.body,
               color: COLORS.text,
               textAlign: "center",
+              lineHeight: 1.5,
             }}
           >
             Claude Code 能直接操控操作系统吗？
@@ -154,9 +130,8 @@ export const S02Suspense: React.FC = () => {
         <FadeIn delay={80} direction="up">
           <div
             style={{
-              marginTop: 16,
               fontFamily: FONT.sans,
-              fontSize: 48,
+              fontSize: FONT_SIZE.hero,
               fontWeight: 700,
               color: COLORS.red,
               textAlign: "center",

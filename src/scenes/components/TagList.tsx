@@ -1,6 +1,6 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONT } from "../constants";
+import { COLORS, FONT, FONT_SIZE, SPACING } from "../constants";
 
 export const TagItem: React.FC<{
   readonly icon: string;
@@ -22,20 +22,20 @@ export const TagItem: React.FC<{
       style={{
         display: "flex",
         alignItems: "center",
-        gap: 10,
-        padding: "10px 20px",
-        borderRadius: 12,
+        gap: 14,
+        padding: `${SPACING.sm}px ${SPACING.md}px`,
+        borderRadius: 16,
         backgroundColor: positive
           ? "rgba(34, 197, 94, 0.15)"
           : "rgba(239, 68, 68, 0.15)",
-        border: `1px solid ${positive ? "rgba(34, 197, 94, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
+        border: `2px solid ${positive ? "rgba(34, 197, 94, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
         transform: `scale(${scale})`,
         fontFamily: FONT.sans,
-        fontSize: 28,
+        fontSize: FONT_SIZE.label,
         color: positive ? COLORS.green : COLORS.red,
       }}
     >
-      <span style={{ fontSize: 24 }}>{icon}</span>
+      <span style={{ fontSize: 32 }}>{icon}</span>
       <span>{label}</span>
     </div>
   );
@@ -55,8 +55,9 @@ export const TagList: React.FC<{
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: 12,
+        gap: SPACING.sm,
         justifyContent: "center",
+        padding: `0 ${SPACING.lg}px`,
       }}
     >
       {items.map((item, i) => (

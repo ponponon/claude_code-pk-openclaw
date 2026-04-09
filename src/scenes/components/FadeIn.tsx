@@ -14,7 +14,7 @@ export const FadeIn: React.FC<{
   readonly direction?: FadeDirection;
   readonly distance?: number;
   readonly style?: React.CSSProperties;
-}> = ({ children, delay = 0, direction = "up", distance = 30, style }) => {
+}> = ({ children, delay = 0, direction = "up", distance = 50, style }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 

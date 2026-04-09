@@ -6,10 +6,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT, SCENE_DURATIONS } from "./constants";
+import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 
-// S05 OpenClaw 登场 10s = 300f
+// S05 OpenClaw 登场 10s (竖屏)
 export const S05OpenClawIntro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -22,14 +22,12 @@ export const S05OpenClawIntro: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // 龙虾 logo 弹入
   const logoEntry = spring({
     frame: frame - 10,
     fps,
     config: { damping: 12, mass: 0.4 },
   });
 
-  // 环绕平台图标
   const platforms = [
     { emoji: "💬", name: "WhatsApp" },
     { emoji: "✈️", name: "Telegram" },
@@ -38,96 +36,101 @@ export const S05OpenClawIntro: React.FC = () => {
     { emoji: "📡", name: "Signal" },
   ];
 
-  const orbitRadius = 220;
+  const orbitRadius = 260;
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bg,
-        opacity: fadeOut,
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg, opacity: fadeOut }}>
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          padding: SPACING.xl,
+          gap: SPACING.section,
         }}
       >
-        {/* 中心龙虾 logo */}
+        {/* 中心 logo + 环绕图标 */}
         <div
           style={{
-            transform: `scale(${logoEntry})`,
-            width: 180,
-            height: 180,
-            borderRadius: "50%",
-            background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
+            position: "relative",
+            width: 640,
+            height: 640,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 80,
-            boxShadow: "0 0 60px rgba(59, 130, 246, 0.4)",
-            position: "relative",
-            zIndex: 10,
           }}
         >
-          🦞
-        </div>
+          {/* 中心龙虾 */}
+          <div
+            style={{
+              transform: `scale(${logoEntry})`,
+              width: 200,
+              height: 200,
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 96,
+              boxShadow: "0 0 80px rgba(59, 130, 246, 0.5)",
+              zIndex: 10,
+            }}
+          >
+            🦞
+          </div>
 
-        {/* 环绕平台图标 */}
-        {platforms.map((platform, i) => {
-          const angle = (i / platforms.length) * Math.PI * 2 - Math.PI / 2;
-          const orbitProgress = spring({
-            frame: frame - 30 - i * 8,
-            fps,
-            config: { damping: 100 },
-          });
+          {/* 环绕平台 */}
+          {platforms.map((platform, i) => {
+            const angle = (i / platforms.length) * Math.PI * 2 - Math.PI / 2;
+            const orbitProgress = spring({
+              frame: frame - 30 - i * 8,
+              fps,
+              config: { damping: 100 },
+            });
+            const rotation = interpolate(frame, [0, duration], [0, Math.PI * 0.4]);
+            const currentAngle = angle + rotation;
+            const x = Math.cos(currentAngle) * orbitRadius * orbitProgress;
+            const y = Math.sin(currentAngle) * orbitRadius * orbitProgress;
 
-          const rotation = interpolate(frame, [0, duration], [0, Math.PI * 0.5]);
-
-          const currentAngle = angle + rotation;
-          const x = Math.cos(currentAngle) * orbitRadius * orbitProgress;
-          const y = Math.sin(currentAngle) * orbitRadius * orbitProgress;
-
-          return (
-            <div
-              key={platform.name}
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "50%",
-                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
-                opacity: orbitProgress,
-                zIndex: 5,
-              }}
-            >
+            return (
               <div
+                key={platform.name}
                 style={{
-                  width: 70,
-                  height: 70,
-                  borderRadius: 16,
-                  backgroundColor: "rgba(255,255,255,0.08)",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 32,
+                  position: "absolute",
+                  left: "50%",
+                  top: "50%",
+                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                  opacity: orbitProgress,
+                  zIndex: 5,
                 }}
               >
-                {platform.emoji}
+                <div
+                  style={{
+                    width: 80,
+                    height: 80,
+                    borderRadius: 20,
+                    backgroundColor: "rgba(255,255,255,0.08)",
+                    border: "2px solid rgba(255,255,255,0.15)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 40,
+                  }}
+                >
+                  {platform.emoji}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
 
         {/* 文字 */}
         <FadeIn delay={60} direction="up">
           <div
             style={{
-              marginTop: 180,
               fontFamily: FONT.sans,
-              fontSize: 44,
+              fontSize: FONT_SIZE.subtitle,
               fontWeight: 700,
               color: COLORS.openClaw,
               textAlign: "center",
@@ -140,13 +143,12 @@ export const S05OpenClawIntro: React.FC = () => {
         <FadeIn delay={90} direction="up">
           <div
             style={{
-              marginTop: 16,
               fontFamily: FONT.sans,
-              fontSize: 28,
+              fontSize: FONT_SIZE.body,
               color: COLORS.textMuted,
               textAlign: "center",
               display: "flex",
-              gap: 24,
+              gap: SPACING.md,
             }}
           >
             <span style={{ color: COLORS.green }}>开源</span>

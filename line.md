@@ -129,11 +129,11 @@
 
 ### S08 | 模型灵活性与本地部署 | 12s
 
-- **旁白**：Claude Code 只能用 Anthropic 的模型，必须联网。OpenClaw 则模型无关——你可以用 GPT-4、DeepSeek、通义千问，甚至本地模型完全离线运行，数据主权完全在你手中。
+- **旁白**：Claude Code 只能用 Anthropic 的云端模型，不支持本地模型，所以必须联网。OpenClaw 则模型无关——你可以自由选择 GPT-4、DeepSeek 等云端模型，也可以切换到 Ollama 等本地模型实现完全离线，数据主权完全在你手中。
 - **屏幕文字**：
   - `模型灵活性`
-  - Claude Code → `锁定 Anthropic` `☁️ 必须联网`
-  - OpenClaw → `模型自由切换` `💻 可本地离线`
+  - Claude Code → `锁定 Anthropic` `不支持本地模型` `☁️ 必须联网`
+  - OpenClaw → `模型自由切换` `🖥️ 支持本地模型`
 - **画面描述**：左侧一把锁图标+云端，右侧多模型 logo 切换动画（GPT-4→DeepSeek→通义→Ollama），最后切换到"离线模式"盾牌图标
 - **所需素材**：
   - Anthropic/Claude logo

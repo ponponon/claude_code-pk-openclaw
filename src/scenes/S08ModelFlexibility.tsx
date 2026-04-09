@@ -77,7 +77,8 @@ export const S08ModelFlexibility: React.FC = () => {
                 <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.body, fontWeight: 700, color: COLORS.claudeCode }}>Claude Code</div>
                 <div style={{ fontSize: 96 }}>🔒</div>
                 <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.red }}>锁定 Anthropic</div>
-                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.textMuted }}>☁️ 必须联网</div>
+                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted }}>不支持本地模型</div>
+                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted }}>☁️ 必须联网</div>
               </div>
             </FadeIn>
           }
@@ -137,7 +138,7 @@ export const S08ModelFlexibility: React.FC = () => {
                   )}
                 </div>
                 <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.green }}>模型自由切换</div>
-                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.textMuted }}>💻 可本地离线</div>
+                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, color: COLORS.green }}>🖥️ 支持本地模型</div>
               </div>
             </FadeIn>
           }

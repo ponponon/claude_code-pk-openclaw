@@ -9,7 +9,7 @@ import {
 import { COLORS, FONT, FONT_SIZE, SPACING, SCENE_DURATIONS } from "./constants";
 import { FadeIn } from "./components/FadeIn";
 
-// S11 结尾 5s (竖屏)
+// S11 结尾 5s (竖屏 - 大号)
 export const S11Ending: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -24,11 +24,7 @@ export const S11Ending: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill
-      style={{
-        background: `linear-gradient(${135 + bgPulse * 45}deg, #0f0f1a, #1a1a3e, #0f1a2e)`,
-      }}
-    >
+    <AbsoluteFill style={{ background: `linear-gradient(${135 + bgPulse * 45}deg, #0f0f1a, #1a1a3e, #0f1a2e)` }}>
       <AbsoluteFill
         style={{
           display: "flex",
@@ -36,71 +32,32 @@ export const S11Ending: React.FC = () => {
           alignItems: "center",
           justifyContent: "center",
           padding: SPACING.xl,
-          gap: SPACING.section,
+          gap: SPACING.xl,
         }}
       >
         <FadeIn delay={10} direction="up">
-          <div
-            style={{
-              fontFamily: FONT.sans,
-              fontSize: FONT_SIZE.subtitle,
-              fontWeight: 700,
-              color: COLORS.text,
-              textAlign: "center",
-            }}
-          >
+          <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.subtitle, fontWeight: 700, color: COLORS.text, textAlign: "center" }}>
             理解边界，发挥价值
           </div>
         </FadeIn>
 
-        {/* 三连图标 */}
-        <div
-          style={{
-            display: "flex",
-            gap: SPACING.xl,
-            justifyContent: "center",
-          }}
-        >
+        {/* 三连图标 - 大号 */}
+        <div style={{ display: "flex", gap: SPACING.xl, justifyContent: "center" }}>
           {icons.map((icon) => {
-            const iconScale = spring({
-              frame: frame - icon.delay,
-              fps,
-              config: { damping: 12, mass: 0.5 },
-            });
-
+            const iconScale = spring({ frame: frame - icon.delay, fps, config: { damping: 12, mass: 0.5 } });
             return (
-              <div
-                key={icon.label}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: SPACING.sm,
-                  transform: `scale(${iconScale})`,
-                }}
-              >
-                <div
-                  style={{
-                    width: 120,
-                    height: 120,
-                    borderRadius: "50%",
-                    backgroundColor: "rgba(255,255,255,0.08)",
-                    border: "2px solid rgba(255,255,255,0.15)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 52,
-                  }}
-                >
-                  {icon.emoji}
-                </div>
-                <span
-                  style={{
-                    fontFamily: FONT.sans,
-                    fontSize: FONT_SIZE.caption,
-                    color: COLORS.textMuted,
-                  }}
-                >
+              <div key={icon.label} style={{
+                display: "flex", flexDirection: "column", alignItems: "center",
+                gap: SPACING.md, transform: `scale(${iconScale})`,
+              }}>
+                <div style={{
+                  width: 160, height: 160, borderRadius: "50%",
+                  backgroundColor: "rgba(255,255,255,0.08)",
+                  border: "3px solid rgba(255,255,255,0.15)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 64,
+                }}>{icon.emoji}</div>
+                <span style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted }}>
                   {icon.label}
                 </span>
               </div>
@@ -109,14 +66,7 @@ export const S11Ending: React.FC = () => {
         </div>
 
         <FadeIn delay={60} direction="up">
-          <div
-            style={{
-              fontFamily: FONT.sans,
-              fontSize: FONT_SIZE.caption,
-              color: COLORS.textMuted,
-              textAlign: "center",
-            }}
-          >
+          <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.body, color: COLORS.textMuted, textAlign: "center" }}>
             关注我，了解更多 AI 工具对比
           </div>
         </FadeIn>

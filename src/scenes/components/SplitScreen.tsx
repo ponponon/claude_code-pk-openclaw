@@ -1,7 +1,7 @@
 import React from "react";
 import { COLORS, FONT, FONT_SIZE, SPACING } from "../constants";
 
-// 竖屏不再用左右分屏，改为上下堆叠布局
+// 竖屏上下堆叠
 export const VStack: React.FC<{
   readonly children: React.ReactNode;
   readonly gap?: number;
@@ -36,7 +36,7 @@ export const SectionTitle: React.FC<{
         fontWeight: 700,
         color: COLORS.text,
         textAlign: "center",
-        lineHeight: 1.3,
+        lineHeight: 1.2,
         ...style,
       }}
     >
@@ -45,7 +45,7 @@ export const SectionTitle: React.FC<{
   );
 };
 
-// 保留 SplitScreen 用于少量左右对比场景
+// 左右对比（紧凑间距）
 export const SplitScreen: React.FC<{
   readonly left: React.ReactNode;
   readonly right: React.ReactNode;
@@ -57,8 +57,6 @@ export const SplitScreen: React.FC<{
         display: "flex",
         width: "100%",
         gap: SPACING.md,
-        padding: `0 ${SPACING.lg}px`,
-        boxSizing: "border-box",
         ...style,
       }}
     >

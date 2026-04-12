@@ -23,16 +23,16 @@ export const IconCard: React.FC<{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: SPACING.xs,
-        padding: `${SPACING.sm}px ${SPACING.md}px`,
-        borderRadius: 20,
+        gap: SPACING.sm,
+        padding: `${SPACING.md}px ${SPACING.lg}px`,
+        borderRadius: 24,
         backgroundColor: "rgba(255,255,255,0.06)",
-        border: "2px solid rgba(255,255,255,0.12)",
+        border: "3px solid rgba(255,255,255,0.12)",
         transform: `scale(${scale})`,
-        minWidth: 140,
+        minWidth: 160,
       }}
     >
-      <span style={{ fontSize: 48 }}>{emoji}</span>
+      <span style={{ fontSize: 56 }}>{emoji}</span>
       <span
         style={{
           fontFamily: FONT.sans,

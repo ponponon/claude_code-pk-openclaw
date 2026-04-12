@@ -9,17 +9,12 @@ import { FadeIn } from "./components/FadeIn";
 import { TagList } from "./components/TagList";
 import { SectionTitle } from "./components/SplitScreen";
 
-// S03 Claude Code 能力介绍 10s (竖屏)
+// S03 Claude Code 能力介绍 10s (竖屏 - 大号)
 export const S03ClaudeCodeAbilities: React.FC = () => {
   const frame = useCurrentFrame();
   const duration = SCENE_DURATIONS.S03;
 
-  const fadeOut = interpolate(
-    frame,
-    [duration - 20, duration],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const fadeOut = interpolate(frame, [duration - 20, duration], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   const abilityTags = [
     { icon: "✅", label: "读写代码", positive: true },
@@ -35,8 +30,8 @@ export const S03ClaudeCodeAbilities: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          padding: SPACING.xl,
+          justifyContent: "flex-start",
+          padding: `${120}px ${SPACING.lg}px ${SPACING.xl}px`,
           gap: SPACING.section,
         }}
       >
@@ -44,36 +39,27 @@ export const S03ClaudeCodeAbilities: React.FC = () => {
           <SectionTitle>Claude Code 能做什么？</SectionTitle>
         </FadeIn>
 
-        {/* 终端模拟（全宽） */}
+        {/* 终端模拟 - 撑满 */}
         <FadeIn delay={10} direction="up">
-          <div
-            style={{
-              width: 920,
-              backgroundColor: "#1e1e2e",
-              borderRadius: 20,
-              border: "2px solid #313244",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: `${SPACING.sm}px ${SPACING.md}px`,
-                backgroundColor: "#181825",
-                display: "flex",
-                gap: 10,
-              }}
-            >
-              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#f38ba8" }} />
-              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#f9e2af" }} />
-              <div style={{ width: 16, height: 16, borderRadius: "50%", backgroundColor: "#a6e3a1" }} />
+          <div style={{
+            width: 1000, backgroundColor: "#1e1e2e", borderRadius: 24,
+            border: "3px solid #313244", overflow: "hidden",
+          }}>
+            <div style={{
+              padding: `${SPACING.md}px ${SPACING.lg}px`,
+              backgroundColor: "#181825", display: "flex", gap: 12,
+            }}>
+              <div style={{ width: 20, height: 20, borderRadius: "50%", backgroundColor: "#f38ba8" }} />
+              <div style={{ width: 20, height: 20, borderRadius: "50%", backgroundColor: "#f9e2af" }} />
+              <div style={{ width: 20, height: 20, borderRadius: "50%", backgroundColor: "#a6e3a1" }} />
             </div>
-            <div style={{ padding: SPACING.md, fontFamily: FONT.mono, fontSize: FONT_SIZE.mono, color: "#cdd6f4" }}>
-              <div style={{ color: COLORS.claudeCode, marginBottom: 10, fontSize: FONT_SIZE.caption }}>// Claude Code 工作区</div>
-              <div style={{ marginBottom: 8 }}>$ claude-code read src/</div>
-              <div style={{ marginBottom: 8, color: "#a6e3a1" }}>✓ 读取 42 个文件</div>
-              <div style={{ marginBottom: 8 }}>$ npm test</div>
-              <div style={{ marginBottom: 8, color: "#a6e3a1" }}>✓ 18 tests passed</div>
-              <div style={{ marginBottom: 8 }}>$ git commit -m "fix"</div>
+            <div style={{ padding: SPACING.lg, fontFamily: FONT.mono, fontSize: FONT_SIZE.mono, color: "#cdd6f4" }}>
+              <div style={{ color: COLORS.claudeCode, marginBottom: 12, fontSize: FONT_SIZE.caption }}>// Claude Code 工作区</div>
+              <div style={{ marginBottom: 10 }}>$ claude-code read src/</div>
+              <div style={{ marginBottom: 10, color: "#a6e3a1" }}>✓ 读取 42 个文件</div>
+              <div style={{ marginBottom: 10 }}>$ npm test</div>
+              <div style={{ marginBottom: 10, color: "#a6e3a1" }}>✓ 18 tests passed</div>
+              <div style={{ marginBottom: 10 }}>$ git commit -m "fix"</div>
               <div style={{ color: "#a6e3a1" }}>✓ 提交成功</div>
             </div>
           </div>
@@ -85,14 +71,7 @@ export const S03ClaudeCodeAbilities: React.FC = () => {
         </FadeIn>
 
         <FadeIn delay={100} direction="up">
-          <div
-            style={{
-              fontFamily: FONT.sans,
-              fontSize: FONT_SIZE.caption,
-              color: COLORS.textMuted,
-              textAlign: "center",
-            }}
-          >
+          <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted, textAlign: "center" }}>
             专注软件开发 · 仅限代码和构建流程
           </div>
         </FadeIn>

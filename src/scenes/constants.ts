@@ -27,26 +27,29 @@ export const FONT = {
   mono: "'Source Code Pro', 'SF Mono', monospace",
 } as const;
 
-// 竖屏字号（适配手机，偏大）
+// 竖屏字号（大号适配手机小屏）
+// 核心原则：手机竖屏 1080px 宽，字号要占屏幕宽度 5-10%
+// 标题类 > 60px，正文类 > 40px，最小字号 36px
 export const FONT_SIZE = {
-  hero: 64,        // 开场大标题
-  title: 52,       // 场景标题
-  subtitle: 40,    // 副标题
-  body: 36,        // 正文
-  label: 32,       // 标签文字
-  caption: 28,     // 说明文字
-  mono: 28,        // 终端代码
-  counter: 88,     // 计数器大数字
+  hero: 80,        // 开场大标题（占屏幕宽 7.4%）
+  title: 68,       // 场景标题（占屏幕宽 6.3%）
+  subtitle: 56,    // 副标题
+  body: 44,        // 正文
+  label: 40,       // 标签文字
+  caption: 36,     // 说明文字（最小字号，不小于此）
+  mono: 36,        // 终端代码
+  counter: 112,    // 计数器大数字
 } as const;
 
-// 竖屏间距
+// 竖屏间距（紧凑，减少留白）
+// 核心原则：间距不超过字号的 1.5 倍，宁可挤一点也不能留白太多
 export const SPACING = {
-  xs: 12,
-  sm: 20,
-  md: 32,
-  lg: 48,
-  xl: 64,
-  section: 56,     // 场景内区块间距
+  xs: 10,
+  sm: 16,
+  md: 24,
+  lg: 36,
+  xl: 48,
+  section: 36,     // 场景内区块间距（从 56 降到 36）
 } as const;
 
 // 场景时长（帧数）

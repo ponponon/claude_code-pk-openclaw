@@ -11,18 +11,13 @@ import { FadeIn } from "./components/FadeIn";
 import { SectionTitle, SplitScreen } from "./components/SplitScreen";
 import { BarChart } from "./components/BarChart";
 
-// S07 持久记忆对比 12s (竖屏 - 上下卡片 + 柱状图)
+// S07 持久记忆对比 12s (竖屏 - 大号)
 export const S07MemoryComparison: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const duration = SCENE_DURATIONS.S07;
 
-  const fadeOut = interpolate(
-    frame,
-    [duration - 20, duration],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const fadeOut = interpolate(frame, [duration - 20, duration], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   const bubbles = ["你好", "帮我写代码", "修复这个 bug"];
 
@@ -33,9 +28,9 @@ export const S07MemoryComparison: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          padding: SPACING.xl,
-          gap: SPACING.lg,
+          justifyContent: "flex-start",
+          padding: `${100}px ${SPACING.lg}px ${SPACING.xl}px`,
+          gap: SPACING.section,
         }}
       >
         <FadeIn delay={5}>
@@ -46,129 +41,68 @@ export const S07MemoryComparison: React.FC = () => {
         <SplitScreen
           left={
             <FadeIn delay={10} direction="right">
-              <div
-                style={{
-                  width: "100%",
-                  padding: SPACING.lg,
-                  borderRadius: 24,
-                  backgroundColor: "rgba(217, 119, 6, 0.08)",
-                  border: "2px solid rgba(217, 119, 6, 0.2)",
-                  textAlign: "center",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: FONT.sans,
-                    fontSize: FONT_SIZE.body,
-                    fontWeight: 700,
-                    color: COLORS.claudeCode,
-                    marginBottom: SPACING.md,
-                  }}
-                >
+              <div style={{
+                width: "100%", padding: SPACING.lg, borderRadius: 28,
+                backgroundColor: "rgba(217, 119, 6, 0.08)",
+                border: "3px solid rgba(217, 119, 6, 0.2)", textAlign: "center",
+              }}>
+                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, fontWeight: 700, color: COLORS.claudeCode, marginBottom: SPACING.md }}>
                   Claude Code
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: SPACING.md, minHeight: 120 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: SPACING.md, minHeight: 160 }}>
                   {bubbles.map((text, i) => {
                     const fadeStart = 80 + i * 25;
                     const opacity = interpolate(frame, [fadeStart, fadeStart + 30], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                     const translateY = interpolate(frame, [fadeStart, fadeStart + 30], [0, -20], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                     return (
-                      <div
-                        key={i}
-                        style={{
-                          padding: `${SPACING.xs}px ${SPACING.md}px`,
-                          borderRadius: 16,
-                          backgroundColor: "rgba(217, 119, 6, 0.15)",
-                          fontFamily: FONT.sans,
-                          fontSize: FONT_SIZE.caption,
-                          color: COLORS.textMuted,
-                          opacity,
-                          transform: `translateY(${translateY}px)`,
-                        }}
-                      >
-                        {text}
-                      </div>
+                      <div key={i} style={{
+                        padding: `${SPACING.sm}px ${SPACING.md}px`,
+                        borderRadius: 20, backgroundColor: "rgba(217, 119, 6, 0.15)",
+                        fontFamily: FONT.sans, fontSize: FONT_SIZE.caption,
+                        color: COLORS.textMuted, opacity, transform: `translateY(${translateY}px)`,
+                      }}>{text}</div>
                     );
                   })}
                 </div>
                 <FadeIn delay={120} direction="up">
-                  <div
-                    style={{
-                      fontFamily: FONT.sans,
-                      fontSize: FONT_SIZE.caption,
-                      color: COLORS.red,
-                      padding: `${SPACING.xs}px ${SPACING.md}px`,
-                      borderRadius: 12,
-                      backgroundColor: "rgba(239, 68, 68, 0.1)",
-                    }}
-                  >
-                    会话结束即遗忘
-                  </div>
+                  <div style={{
+                    fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.red,
+                    padding: `${SPACING.sm}px ${SPACING.md}px`, borderRadius: 16,
+                    backgroundColor: "rgba(239, 68, 68, 0.1)",
+                  }}>会话结束即遗忘</div>
                 </FadeIn>
               </div>
             </FadeIn>
           }
           right={
             <FadeIn delay={10} direction="left">
-              <div
-                style={{
-                  width: "100%",
-                  padding: SPACING.lg,
-                  borderRadius: 24,
-                  backgroundColor: "rgba(59, 130, 246, 0.08)",
-                  border: "2px solid rgba(59, 130, 246, 0.2)",
-                  textAlign: "center",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: FONT.sans,
-                    fontSize: FONT_SIZE.body,
-                    fontWeight: 700,
-                    color: COLORS.openClaw,
-                    marginBottom: SPACING.md,
-                  }}
-                >
+              <div style={{
+                width: "100%", padding: SPACING.lg, borderRadius: 28,
+                backgroundColor: "rgba(59, 130, 246, 0.08)",
+                border: "3px solid rgba(59, 130, 246, 0.2)", textAlign: "center",
+              }}>
+                <div style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.label, fontWeight: 700, color: COLORS.openClaw, marginBottom: SPACING.md }}>
                   OpenClaw
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: SPACING.md, minHeight: 120 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: SPACING.md, minHeight: 160 }}>
                   {bubbles.map((text, i) => {
-                    const storeProgress = spring({
-                      frame: frame - 60 - i * 25,
-                      fps,
-                      config: { damping: 100 },
-                    });
+                    const storeProgress = spring({ frame: frame - 60 - i * 25, fps, config: { damping: 100 } });
                     return (
-                      <div
-                        key={i}
-                        style={{
-                          padding: `${SPACING.xs}px ${SPACING.md}px`,
-                          borderRadius: 16,
-                          backgroundColor: "rgba(59, 130, 246, 0.15)",
-                          fontFamily: FONT.sans,
-                          fontSize: FONT_SIZE.caption,
-                          color: COLORS.text,
-                          transform: `scale(${storeProgress})`,
-                        }}
-                      >
-                        {text} → 🧠
-                      </div>
+                      <div key={i} style={{
+                        padding: `${SPACING.sm}px ${SPACING.md}px`,
+                        borderRadius: 20, backgroundColor: "rgba(59, 130, 246, 0.15)",
+                        fontFamily: FONT.sans, fontSize: FONT_SIZE.caption,
+                        color: COLORS.text, transform: `scale(${storeProgress})`,
+                      }}>{text} → 🧠</div>
                     );
                   })}
                 </div>
                 <FadeIn delay={120} direction="up">
-                  <div
-                    style={{
-                      fontFamily: FONT.sans,
-                      fontSize: FONT_SIZE.caption,
-                      color: COLORS.green,
-                      padding: `${SPACING.xs}px ${SPACING.md}px`,
-                      borderRadius: 12,
-                      backgroundColor: "rgba(34, 197, 94, 0.1)",
-                    }}
-                  >
-                    永久记住
-                  </div>
+                  <div style={{
+                    fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.green,
+                    padding: `${SPACING.sm}px ${SPACING.md}px`, borderRadius: 16,
+                    backgroundColor: "rgba(34, 197, 94, 0.1)",
+                  }}>永久记住</div>
                 </FadeIn>
               </div>
             </FadeIn>
@@ -182,18 +116,9 @@ export const S07MemoryComparison: React.FC = () => {
               { label: "Claude Code", value: 1, color: COLORS.claudeCode },
               { label: "OpenClaw", value: 2, color: COLORS.openClaw },
             ]}
-            maxValue={2.5}
-            delay={150}
-            height={200}
+            maxValue={2.5} delay={150} height={240}
           />
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: 80,
-              marginTop: SPACING.xs,
-            }}
-          >
+          <div style={{ display: "flex", justifyContent: "center", gap: 100, marginTop: SPACING.sm }}>
             <span style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted }}>会话级</span>
             <span style={{ fontFamily: FONT.sans, fontSize: FONT_SIZE.caption, color: COLORS.textMuted }}>长期持久</span>
           </div>

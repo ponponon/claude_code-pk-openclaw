@@ -22,20 +22,20 @@ export const TagItem: React.FC<{
       style={{
         display: "flex",
         alignItems: "center",
-        gap: 14,
-        padding: `${SPACING.sm}px ${SPACING.md}px`,
-        borderRadius: 16,
+        gap: 16,
+        padding: `${SPACING.md}px ${SPACING.lg}px`,
+        borderRadius: 20,
         backgroundColor: positive
           ? "rgba(34, 197, 94, 0.15)"
           : "rgba(239, 68, 68, 0.15)",
-        border: `2px solid ${positive ? "rgba(34, 197, 94, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
+        border: `3px solid ${positive ? "rgba(34, 197, 94, 0.35)" : "rgba(239, 68, 68, 0.35)"}`,
         transform: `scale(${scale})`,
         fontFamily: FONT.sans,
         fontSize: FONT_SIZE.label,
         color: positive ? COLORS.green : COLORS.red,
       }}
     >
-      <span style={{ fontSize: 32 }}>{icon}</span>
+      <span style={{ fontSize: 40 }}>{icon}</span>
       <span>{label}</span>
     </div>
   );
@@ -55,9 +55,8 @@ export const TagList: React.FC<{
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: SPACING.sm,
+        gap: SPACING.md,
         justifyContent: "center",
-        padding: `0 ${SPACING.lg}px`,
       }}
     >
       {items.map((item, i) => (

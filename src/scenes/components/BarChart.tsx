@@ -16,7 +16,7 @@ export const BarChart: React.FC<{
   readonly maxValue: number;
   readonly delay?: number;
   readonly height?: number;
-}> = ({ data, maxValue, delay = 10, height = 320 }) => {
+}> = ({ data, maxValue, delay = 10, height = 360 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -26,7 +26,7 @@ export const BarChart: React.FC<{
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
-        gap: 80,
+        gap: 100,
         height,
       }}
     >
@@ -46,15 +46,15 @@ export const BarChart: React.FC<{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 16,
+              gap: 20,
             }}
           >
             <div
               style={{
-                width: 120,
+                width: 160,
                 height: barHeight,
                 backgroundColor: item.color,
-                borderRadius: "12px 12px 0 0",
+                borderRadius: "16px 16px 0 0",
               }}
             />
             <div
